@@ -23,31 +23,26 @@ Prototype is **built and live**, the dad's real call sheet has been **converted 
 - New game archives the old one (last 20 kept on the phone in `pt.history`).
 
 ## The real play sheet
-- Reed uploaded Dad's call sheet (an .xlsx, "Mofo O Call Sheet") on 2026-10-15.
-- It is **not a list of plays**. Each column is an independent word list, and a call is built from pieces:
-  Pers (4), Formation (22), Adj1 (4), Protection (6), Concept (63), Tags (25), Adj3 (Left/Right/Center).
-  Columns Tempo Call, Adj2 and Motion are **empty** in the sheet.
-- It was converted into the app's text format (7 categories, 127 terms). That file is kept **out of this repo**
-  on purpose (see AGENTS.md rule 1). Reed has it privately; paste it into the app's Play sheet tab to use it.
-- Verified 2026-12-21 with the current matcher: "King Trips Squeeze Brick Counter Trey Gut Left" splits into
-  Formation=King Trips, Adj1=Squeeze, Protection=Brick, Concept=Counter Trey, Tags=Gut, Adj3=Left.
-  Result is **yellow (0.84)**, not green, because Pers was not said. See "Known issues".
+- Reed uploaded Dad's call sheet on 2026-10-15. It is **not a list of plays**: each column is an independent
+  word list, and a call is built from pieces (7 categories, about 125 terms; a few columns are empty).
+- It was converted into the app's text format. That file and its details are kept **out of this repo** on purpose
+  (see AGENTS.md rule 1). Reed has it privately; paste it into the app's Play sheet tab to use it.
+- Verified 2026-12-21 with the current matcher: a typical real call splits correctly into its categories but shows
+  **yellow (0.84)**, not green, because one category wasn't said. See "Known issues".
 
 ## Known issues
 1. **Every real call shows yellow.** `matcher.js` caps confidence at `SURE - 0.01` whenever any category is blank.
    With 7 categories, almost no real call fills all of them. Fix depends on Dad's answer to "which parts do you log"
    (make only those categories required).
-2. **Shared words across columns.** King/Queen/Deuce are in Pers and in Formation/Tags; "Fan" is a protection and part
-   of "Fan Dive"; "Kick"/"Falls" are tags and parts of concepts. The greedy matcher usually resolves these but it is
-   untested against real calls.
+2. **Shared words across categories.** Some words appear in more than one category, or inside a longer entry in
+   another category. The greedy matcher usually resolves these but it is untested against real calls.
 3. Voice recognition on iPhone needs a data connection. Offline, only the tap grid works.
 4. Untested in real game noise. The planned 50-call noise test (pass bar 45/50) has not been reported as done.
 5. Unknown: whether voice was ever confirmed working on Reed's or Dad's phone, and whether it was used at a game.
    The first target game was Fri 2026-10-09. Reed never reported back on either.
 
 ## Blocked on
-Dad's answers to the questionnaire (see ROADMAP.md). It was emailed to him from Reed's Gmail on 2026-10-29
-(subject "Questions for the play-tagging app"). As of 2026-12-21 **no reply** has been found in Reed's inbox.
+Dad's answers to the questionnaire (see ROADMAP.md), sent to him on 2026-10-29. As of 2026-12-21 there is **no reply**.
 
 ## Timeline
 | Date | Event |

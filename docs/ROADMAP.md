@@ -5,10 +5,11 @@ Last updated: 2026-12-21.
 1. **Get Dad's answers** (Reed). The questionnaire below was emailed 2026-10-29; no reply yet. Questions 1 and 11 matter most.
 2. **Tune the app to the real sheet** (agent), once answers arrive:
    - Mark only the categories Dad actually says/logs as required, so complete calls show green, not yellow.
-   - Add aliases for how he pronounces odd terms (DDR, Eminem, Stache, Liz, Marc, Boot Pass T.B., Sneak OTG, SE Counter Sweep).
-   - Add words for the empty columns (Tempo Call, Adj2, Motion) if he uses them.
-   - Add a Run/Pass column to the export (assumption to confirm: Concept rows 2–29 of the sheet are runs, the city/team names after are passes).
-   - Decide how shared words (King/Queen/Deuce, Fan, Kick, Falls) should resolve.
+   - Add aliases for how he pronounces the unusual terms on his sheet.
+   - Add words for the sheet's empty columns if he uses them.
+   - Add a Run/Pass column to the export (how to tell runs from passes is still to be confirmed with Dad).
+   - Decide how words shared between categories should resolve.
+   - (The specific terms and questions are in Reed's private notes, not in this public repo.)
    - Add a small automated test file for the matcher using his real example calls (keep the real sheet out of the public repo; use a fixture that only contains the example calls, or keep the test local).
 3. **Noise test** (Reed + Dad): 50 calls over loud crowd audio; pass bar 45/50 with no typing. Add aliases for misses and rerun. Repeat with the mic he'll use in games.
 4. **Use at a game**, send the exported CSV, fix what it misheard.
@@ -18,14 +19,14 @@ Last updated: 2026-12-21.
 1. 4–5 real calls exactly as said out loud, in order. *(most important)*
 2. Every part every time, or are some parts usually skipped?
 3. Anything said before the call ("Mike just called...")?
-4. Pronunciation of DDR, Eminem, Stache, Liz, Marc, Boot Pass T.B., Sneak OTG, SE Counter Sweep.
+4. Pronunciation of the unusual terms on the sheet.
 5. Nicknames not on the sheet?
 
 **The call sheet**
-6. Are Tempo Call, Adj2, Motion used? What words?
-7. Does "King Trips" also give personnel, or is personnel called separately?
-8. What does Left/Right/Center (Adj3) apply to?
-9. Concept rows 2–29 runs, city names passes? Exceptions?
+6. Are the empty columns used? What words?
+7. Does the formation also give personnel, or is personnel called separately?
+8. What does the direction word (left/right/center) apply to?
+9. How to tell runs from passes on the sheet? Exceptions?
 10. How often does the sheet change?
 
 **What you tag**

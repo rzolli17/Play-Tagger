@@ -5,7 +5,7 @@ Last verified: 2026-12-21.
 
 ## What this is
 A phone web app that lets a high school football coach (Reed's dad) tag offensive plays **by voice** during a game.
-He holds a button, says the call ("King Trips Squeeze Brick Counter Trey Gut Left"), and the app matches the words
+He holds a button, says the call (for example "Ace Triple Left 24 Power"), and the app matches the words
 against his play sheet, logs the play, and exports the game as CSV for reports. It replaces manual typing in clunky
 tagging software.
 
