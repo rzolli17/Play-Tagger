@@ -141,36 +141,44 @@
   const THRESHOLD = 0.62; // below this a category is left blank
   const SURE = 0.85; // at or above every filled category = green
 
-  // Some words are listed in more than one category. Pick a category for each such word so that
-  // as many as possible get a place, the call follows the sheet's category order, and required
-  // categories are filled before optional ones. Returns { missed, picks: [category index | -1] }.
+  // Some words are listed in more than one category, and each category holds one entry.
+  // canPlace: is there room for every shared word at once? (standard bipartite matching)
+  function canPlace(shared, starts) {
+    const holder = {}; // category index -> shared word index
+    const seat = (i, seen) => shared[i].options.some(({ ci }) => {
+      if (starts[ci] >= 0 || seen.has(ci)) return false;
+      seen.add(ci);
+      if (holder[ci] !== undefined && !seat(holder[ci], seen)) return false;
+      holder[ci] = i;
+      return true;
+    });
+    return shared.every((_, i) => seat(i, new Set()));
+  }
+
+  // Pick a category for each shared word: follow the sheet's category order first, then fill
+  // required categories before optional ones. Returns a category index per word.
   function placeShared(shared, starts, cats) {
     let best = null;
     const taken = starts.slice(); // category index -> word position, or -1 when empty
     const picks = [];
-    const walk = (i, missed) => {
+    const walk = (i, swaps) => {
+      if (best && swaps > best.swaps) return;
       if (i === shared.length) {
-        let swaps = 0, blanks = 0;
-        for (let a = 0; a < taken.length; a++) {
-          if (taken[a] < 0) { if (!cats[a].optional) blanks++; continue; }
-          for (let b = a + 1; b < taken.length; b++) if (taken[b] >= 0 && taken[b] < taken[a]) swaps++;
-        }
-        const cost = [missed, swaps, blanks];
-        const d = best ? cost.map((c, k) => c - best.cost[k]).find(x => x) || 0 : -1;
-        if (d < 0) best = { cost, missed, picks: picks.slice() };
+        const blanks = cats.filter((c, k) => !c.optional && taken[k] < 0).length;
+        if (!best || swaps < best.swaps || blanks < best.blanks) best = { swaps, blanks, picks: picks.slice() };
         return;
       }
-      for (const { ci } of shared[i].options) {
+      const { start, options } = shared[i];
+      for (const { ci } of options) {
         if (taken[ci] >= 0) continue;
-        taken[ci] = shared[i].start; picks[i] = ci;
-        walk(i + 1, missed);
+        const crossed = taken.filter((at, k) => at >= 0 && (k < ci ? at > start : at < start)).length;
+        taken[ci] = start; picks[i] = ci;
+        walk(i + 1, swaps + crossed);
         taken[ci] = -1;
       }
-      picks[i] = -1;
-      walk(i + 1, missed + 1);
     };
     walk(0, 0);
-    return best;
+    return best.picks;
   }
 
   function matchOne(transcript, cats) {
@@ -192,15 +200,23 @@
     const scores = cats.map(() => 0);
     const starts = cats.map(() => -1);
     const shared = []; // words waiting for a category: { start, score, options: [{ ci, entry }] }
-    const fits = (list, at) => placeShared(list, at, cats).missed === 0;
-    for (const c of cands) {
+    for (let i = 0; i < cands.length; i++) {
+      const c = cands[i];
       if (tags[c.ci] || c.score < THRESHOLD) continue;
       let clash = false;
       for (let k = c.start; k < c.start + c.len; k++) if (used[k]) { clash = true; break; }
       if (clash) {
         const again = bestSpan(c.form, words, used);
         if (again.start < 0 || again.score < THRESHOLD) continue;
+        const weaker = again.score < c.score;
         Object.assign(c, again);
+        if (weaker) {
+          // Go back in line, so better matches for those words get their turn first.
+          let at = i + 1;
+          while (at < cands.length && cands[at].score >= c.score) at++;
+          cands.splice(at, 0, c);
+          continue;
+        }
       }
       const key = c.form.join(' ');
       const options = [];
@@ -209,21 +225,20 @@
       }
       if (options.length > 1) {
         const word = { start: c.start, score: Math.min(1, c.score), options };
-        if (!fits(shared.concat(word), starts)) continue;
+        if (!canPlace(shared.concat(word), starts)) continue;
         shared.push(word);
       } else {
         // Don't take the last category a stronger shared word could go in.
         const next = starts.slice();
         next[c.ci] = c.start;
-        if (!fits(shared, next)) continue;
+        if (!canPlace(shared, next)) continue;
         starts[c.ci] = c.start;
         tags[c.ci] = c.entry.name;
         scores[c.ci] = Math.min(1, c.score);
       }
       for (let k = c.start; k < c.start + c.len; k++) used[k] = true;
     }
-    placeShared(shared, starts, cats).picks.forEach((ci, i) => {
-      if (ci < 0) return;
+    placeShared(shared, starts, cats).forEach((ci, i) => {
       tags[ci] = shared[i].options.find(o => o.ci === ci).entry.name;
       scores[ci] = shared[i].score;
     });

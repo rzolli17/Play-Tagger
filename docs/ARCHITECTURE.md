@@ -51,8 +51,8 @@ Errors: `not-allowed` (mic blocked) and `network` (no connection) show a message
    (window length n−1..n+1), DP alignment score / n, minus 0.08 per extra word, plus a tiny bonus for longer entries.
 5. **matchOne**: score every entry in every category, sort, then greedily assign the best non-overlapping span per
    category. Category left blank if score < `THRESHOLD` (0.62). A word listed in several categories is held back and
-   placed last (`placeShared`): place as many as possible, then follow the sheet's category order, then fill required
-   categories first.
+   placed last (`placeShared`): follow the sheet's category order, then fill required categories first. An entry whose
+   best words were taken is re-scored and goes back in line behind stronger matches.
 6. **Confidence** = lowest filled score. If a required category is blank, or a heard word matched
    nothing on the sheet, capped at `SURE − 0.01` (0.84).
    Level: ≥ 0.85 `good` (green), ≥ 0.62 `check` (yellow), else `miss` (red).
@@ -64,7 +64,7 @@ Public API: `{ normalize, soundKey, parseSheet, match, THRESHOLD, SURE }`.
 
 ## Opening offline (`sw.js`)
 On each open, it tries for up to 3 s to download `index.html` and `matcher.js`. They are saved together or not at all,
-then the page is served from the saved copy. Failed, slow or redirected downloads keep the previous version.
+then the page is served from the saved copy. Failed, slow, redirected or unrecognized downloads keep the previous version.
 Play data is not touched (it stays in localStorage). Voice still needs a connection.
 
 ## CSV export

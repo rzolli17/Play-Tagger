@@ -44,4 +44,4 @@ node -e 'const M=require("./matcher.js");const c=M.parseSheet("# Formation\nAce\
 ```
 Voice only works in a real browser over HTTPS or localhost; use the "Type a test call" box to test matching anywhere.
 Run the matcher tests with `node --test tests/matcher.test.js` (nothing to install). Use made-up plays only in tests.
-If you add a file the page loads, add it to `FILES` and the fetch handler in `sw.js`, or it won't load offline.
+If you add a file the page loads, add it to `MARKS` and the fetch handler in `sw.js`, or it won't load offline.

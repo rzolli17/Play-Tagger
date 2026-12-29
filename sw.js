@@ -2,16 +2,19 @@
 // Each time the app opens, it tries to download the newest files for a few seconds. All files are
 // saved together or not at all, so a page never runs with a mismatched matcher.
 const CACHE = 'play-tagger';
-const FILES = ['./', './matcher.js'];
+// Each file, with text that proves the download is really ours.
+const MARKS = { './': 'src="matcher.js"', './matcher.js': 'root.Matcher = api' };
+const FILES = Object.keys(MARKS);
 const WAIT_MS = 3000;
 
 async function refresh(signal) {
   const fresh = await Promise.all(FILES.map(async f => {
     const res = await fetch(f, { cache: 'no-cache', signal });
+    const copy = res.clone();
+    const text = await res.text(); // wait for the whole file
     // A stadium Wi-Fi sign-in page must never replace the app.
-    if (!res.ok || res.redirected) throw new Error('Could not download ' + f);
-    const body = await res.blob();
-    return [f, new Response(body, { headers: res.headers })];
+    if (!res.ok || res.redirected || !text.includes(MARKS[f])) throw new Error('Could not download ' + f);
+    return [f, copy];
   }));
   if (signal && signal.aborted) throw new Error('Too slow');
   const cache = await caches.open(CACHE);

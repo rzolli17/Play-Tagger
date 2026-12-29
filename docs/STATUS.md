@@ -32,7 +32,7 @@ Prototype is **built and live**, the dad's real call sheet has been **converted 
 
 ## In review (2026-12-28, branch `reed/matcher-and-offline`, not live until merged)
 - Categories can be marked `(optional)`, shared words resolve better, the fullest guess wins, and the app opens offline.
-- Local check on 1,664 made-up typed calls from the real sheet: 87.0% exact before, 99.6% after with four categories
+- Local check on 1,664 made-up typed calls from the real sheet: 87.0% exact before, 99.8% after with four categories
   marked optional. This is clean text, not voice.
 
 ## Known issues

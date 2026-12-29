@@ -90,3 +90,24 @@ test('numbers, aliases and near misses', () => {
   assert.equal(tags('ace rock verticals')[3], 'Four Verts');
   assert.equal(tags('ase rock zone dives')[3], 'Zone Dive');
 });
+
+test('an entry whose words were taken does not steal another entry\'s exact match', () => {
+  const a = M.parseSheet('# Formation\nTrips Left\n# Motion (optional)\nLeft\n# Direction\nLeft\n# Play\nPower\n# Tag (optional)\nLifts');
+  const ra = M.match('trips left power lifts', a);
+  assert.equal(ra.tags[4], 'Lifts');
+  assert.equal(ra.level, 'check'); // Direction is required and was not said
+  const b = M.parseSheet('# Formation\nAce\n# Play\nTote Dive\n# Motion (optional)\nTote\n# Tag (optional)\nTotes');
+  const rb = M.match('ace tote dive totes', b);
+  assert.deepEqual(rb.tags, ['Ace', 'Tote Dive', null, 'Totes']);
+  assert.equal(rb.level, 'good');
+});
+
+test('many shared words do not stall the app', () => {
+  const words = ['bear', 'camel', 'dingo', 'gopher', 'hyena', 'jaguar', 'moose', 'otter', 'panda', 'walrus'];
+  const c = M.parseSheet(Array.from({ length: 7 }, (_, i) => `# C${i}\n${words.join('\n')}`).join('\n'));
+  const said = words.join(' ');
+  const t0 = performance.now();
+  const r = M.match([said, said, said, said, said], c);
+  assert.ok(performance.now() - t0 < 1000);
+  assert.deepEqual(r.tags, words.slice(0, 7));
+});
