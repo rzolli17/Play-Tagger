@@ -30,12 +30,15 @@ Prototype is **built and live**, the dad's real call sheet has been **converted 
 - Verified 2026-12-21 with the current matcher: a typical real call splits correctly into its categories but shows
   **yellow (0.84)**, not green, because one category wasn't said. See "Known issues".
 
+## In review (2026-12-28, branch `reed/matcher-and-offline`, not live until merged)
+- Categories can be marked `(optional)`, shared words resolve better, the fullest guess wins, and the app opens offline.
+- Local check on 1,664 made-up typed calls from the real sheet: 87.0% exact before, 99.6% after with four categories
+  marked optional. This is clean text, not voice.
+
 ## Known issues
-1. **Every real call shows yellow.** `matcher.js` caps confidence at `SURE - 0.01` whenever any category is blank.
-   With 7 categories, almost no real call fills all of them. Fix depends on Dad's answer to "which parts do you log"
-   (make only those categories required).
-2. **Shared words across categories.** Some words appear in more than one category, or inside a longer entry in
-   another category. The greedy matcher usually resolves these but it is untested against real calls.
+1. **Real calls stay yellow until the sheet is marked up.** The sheet on the phone needs `(optional)` on the categories
+   Dad skips. Which ones depends on his answers.
+2. **A tag right after a play can look like a longer play name.** The longer name wins, and the call can show green.
 3. Voice recognition on iPhone needs a data connection. Offline, only the tap grid works.
 4. Untested in real game noise. The planned 50-call noise test (pass bar 45/50) has not been reported as done.
 5. Unknown: whether voice was ever confirmed working on Reed's or Dad's phone, and whether it was used at a game.
@@ -53,3 +56,4 @@ Dad's answers to the questionnaire (see ROADMAP.md), sent to him on 2026-10-29. 
 | 2026-10-15 | Reed uploaded the real call sheet; converted; 6 clarifying questions asked |
 | 2026-10-29 | Recap given; 20-question list for Dad written and emailed to him |
 | 2026-12-21 | Handoff docs written for the move to T3 |
+| 2026-12-28 | Matcher fixes, offline opening and first automated tests built on a branch |

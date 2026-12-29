@@ -6,9 +6,11 @@ Last verified against code on `main` @ `8c48aec`, 2026-12-21.
 |---|---|---|
 | `index.html` | ~17 KB | Entire UI, styles, app state, speech handling, CSV export. Inline `<script>`. |
 | `matcher.js` | ~8 KB | Pure matching logic. UMD-ish: `window.Matcher` in browser, `module.exports` in Node. |
+| `sw.js` | ~2 KB | Service worker: keeps a saved copy of the app so it opens with no signal. |
+| `tests/matcher.test.js` | — | Matcher tests with made-up plays. Not loaded by the app. |
 | `README.md` | — | User-facing blurb and live link. |
 
-No dependencies, no bundler, no tests. GitHub Pages serves the repo root from `main`.
+No dependencies, no bundler. GitHub Pages serves the repo root from `main`.
 
 ## Data model (localStorage, prefix `pt.`)
 - `pt.sheet` — raw play sheet text (string) or absent (then the built-in `SAMPLE` list is used).
@@ -25,6 +27,8 @@ No dependencies, no bundler, no tests. GitHub Pages serves the repo root from `m
 Ace Triple Left
 Four Verts | 4 verts | verticals   <- name | alias | alias
 ```
+`# Motion (optional)` marks a category that may be left out of a call without turning it yellow. The marker is not part
+of the category or CSV column name. Headings without it are required.
 Blank lines ignored. Lines before any header go into a "Call" category.
 
 ## Speech flow (`index.html`)
@@ -46,11 +50,22 @@ Errors: `not-allowed` (mic blocked) and `network` (no connection) show a message
 4. **scoreWindow / bestSpan**: each entry (and alias) is aligned in order to a contiguous window of transcript words
    (window length n−1..n+1), DP alignment score / n, minus 0.08 per extra word, plus a tiny bonus for longer entries.
 5. **matchOne**: score every entry in every category, sort, then greedily assign the best non-overlapping span per
-   category. Category left blank if score < `THRESHOLD` (0.62).
-6. **Confidence** = lowest filled score. If any category is blank, capped at `SURE − 0.01` (0.84).
+   category. Category left blank if score < `THRESHOLD` (0.62). A word listed in several categories is held back and
+   placed last (`placeShared`): place as many as possible, then follow the sheet's category order, then fill required
+   categories first.
+6. **Confidence** = lowest filled score. If a required category is blank, or a heard word matched
+   nothing on the sheet, capped at `SURE − 0.01` (0.84).
    Level: ≥ 0.85 `good` (green), ≥ 0.62 `check` (yellow), else `miss` (red).
 
+7. **Choosing between the recognizer's guesses**: highest sum of category scores, minus 0.25 per unmatched word.
+   Ties keep the recognizer's order.
+
 Public API: `{ normalize, soundKey, parseSheet, match, THRESHOLD, SURE }`.
+
+## Opening offline (`sw.js`)
+On each open, it tries for up to 3 s to download `index.html` and `matcher.js`. They are saved together or not at all,
+then the page is served from the saved copy. Failed, slow or redirected downloads keep the previous version.
+Play data is not touched (it stays in localStorage). Voice still needs a connection.
 
 ## CSV export
 Columns: `Play #, Quarter, Time, <one per category>, Heard, Confidence, Fixed by hand`.

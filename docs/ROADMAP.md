@@ -4,11 +4,11 @@ Last updated: 2026-12-21.
 ## Next steps, in order
 1. **Get Dad's answers** (Reed). The questionnaire below was emailed 2026-10-29; no reply yet. Questions 1 and 11 matter most.
 2. **Tune the app to the real sheet** (agent), once answers arrive:
-   - Mark only the categories Dad actually says/logs as required, so complete calls show green, not yellow.
+   - Add `(optional)` to the categories Dad skips, so complete calls show green, not yellow (the app supports this now).
    - Add aliases for how he pronounces the unusual terms on his sheet.
    - Add words for the sheet's empty columns if he uses them.
    - Add a Run/Pass column to the export (how to tell runs from passes is still to be confirmed with Dad).
-   - Decide how words shared between categories should resolve.
+   - Check that the rules for words shared between categories fit how he really says calls.
    - (The specific terms and questions are in Reed's private notes, not in this public repo.)
    - Add a small automated test file for the matcher using his real example calls (keep the real sheet out of the public repo; use a fixture that only contains the example calls, or keep the test local).
 3. **Noise test** (Reed + Dad): 50 calls over loud crowd audio; pass bar 45/50 with no typing. Add aliases for misses and rerun. Repeat with the mic he'll use in games.

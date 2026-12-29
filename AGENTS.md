@@ -17,7 +17,7 @@ tagging software.
 1. **Never commit the real play sheet, game data, or anyone's personal info.** The repo is public. Reed was told
    "the code is public, the data stays on the phone." The real sheet lives only on the phone (localStorage) and in
    Reed's private notes (his local squad memory, outside this repo). Sample/placeholder play lists in code are fine.
-2. **No build step, no server, no accounts.** Plain static files (`index.html` + `matcher.js`). Keep it that way unless
+2. **No build step, no server, no accounts.** Plain static files (`index.html`, `matcher.js`, `sw.js`). Keep it that way unless
    Reed decides otherwise (see `docs/ROADMAP.md` for the cloud-speech fallback that would change this).
 3. **Must work in iPhone Safari.** Mic access needs HTTPS (GitHub Pages provides it). Test touch behaviour
    (hold-to-talk uses touchstart/touchend).
@@ -43,4 +43,5 @@ python3 -m http.server 8000   # then open http://localhost:8000
 node -e 'const M=require("./matcher.js");const c=M.parseSheet("# Formation\nAce\n# Play\nZone Dive");console.log(M.match(["ace zone dive"],c))'
 ```
 Voice only works in a real browser over HTTPS or localhost; use the "Type a test call" box to test matching anywhere.
-There is no automated test suite yet.
+Run the matcher tests with `node --test tests/matcher.test.js` (nothing to install). Use made-up plays only in tests.
+If you add a file the page loads, add it to `FILES` and the fetch handler in `sw.js`, or it won't load offline.
