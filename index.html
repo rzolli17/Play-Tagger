@@ -77,6 +77,7 @@ p.help{color:var(--dim);font-size:14px;margin:6px 0}
 
 <main id="sheetView" class="hide">
   <p class="help">One play per line. Start a group with <b>#</b> (like <b># Formation</b> and <b># Play</b>) so a call like "Ace Triple Left 24 Power" fills both. Add nicknames or common mishearings after a <b>|</b>, like <b>Four Verts | 4 verts | verticals</b>.</p>
+  <p class="help">If a group isn't said on every play, add <b>(optional)</b> to its heading, like <b># Motion (optional)</b>. Calls that leave it out can still show green.</p>
   <div id="sampleNote" class="warn hide">This is a sample play list. Replace it with the real play sheet.</div>
   <textarea id="sheetText" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
   <div class="row" style="margin-top:8px"><button class="btn primary" id="saveSheet">Save play sheet</button><span id="sheetInfo" class="help"></span></div>
@@ -280,7 +281,7 @@ $('newGameBtn').onclick = () => {
 // ---- Play sheet ----
 function showSheetInfo() {
   $('sampleNote').classList.toggle('hide', !!sheetText);
-  $('sheetInfo').textContent = cats.map(c => `${c.entries.length} ${c.name}`).join(', ');
+  $('sheetInfo').textContent = cats.map(c => `${c.entries.length} ${c.name}${c.optional ? ' (optional)' : ''}`).join(', ');
 }
 $('sheetText').value = sheetText || SAMPLE;
 $('saveSheet').onclick = () => {
@@ -298,6 +299,9 @@ function tab(which) {
 }
 $('tabGame').onclick = () => tab('game');
 $('tabSheet').onclick = () => tab('sheet');
+
+// ---- Open without a signal ----
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 showSheetInfo();
 render();
