@@ -3,7 +3,7 @@ Last verified: 2026-12-21 (repo, live code, chat history and email all checked o
 
 ## One-line summary
 Prototype is **built and live**, the dad's real call sheet has been **converted to the app's format**, and work is
-**paused waiting on Dad's answers** to how he says calls and what he logs. No code changes since 2026-10-07.
+**paused waiting on Dad's answers** to how he says calls and what he logs. Last code change: 2026-12-28 (PR #4).
 
 ## What exists today
 - Live web app: https://rzolli17.github.io/Play-Tagger/
@@ -30,7 +30,7 @@ Prototype is **built and live**, the dad's real call sheet has been **converted 
 - Verified 2026-12-21 with the current matcher: a typical real call splits correctly into its categories but shows
   **yellow (0.84)**, not green, because one category wasn't said. See "Known issues".
 
-## In review (2026-12-28, branch `reed/matcher-and-offline`, not live until merged)
+## Live since 2026-12-28 (PR #4). Not yet tested on an iPhone
 - Categories can be marked `(optional)`, shared words resolve better, the fullest guess wins, and the app opens offline.
 - Local check on 1,664 made-up typed calls from the real sheet: 87.0% exact before, 99.8% after with four categories
   marked optional. This is clean text, not voice.
@@ -56,4 +56,4 @@ Dad's answers to the questionnaire (see ROADMAP.md), sent to him on 2026-10-29. 
 | 2026-10-15 | Reed uploaded the real call sheet; converted; 6 clarifying questions asked |
 | 2026-10-29 | Recap given; 20-question list for Dad written and emailed to him |
 | 2026-12-21 | Handoff docs written for the move to T3 |
-| 2026-12-28 | Matcher fixes, offline opening and first automated tests built on a branch |
+| 2026-12-28 | Matcher fixes, offline opening and first automated tests went live (PR #4) |
